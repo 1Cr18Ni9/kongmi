@@ -20,14 +20,43 @@ function devRewritePlugin() {
 
         // 检查是否是无后缀的页面路由请求
         const pageNames = Object.keys(pages);
-        for (const pageName of pageNames) {
-          const page = pages[pageName];
-          if (req.url === page.route) {
-            // 重写路由到实际的HTML文件
-            req.url = page.template.replace(process.cwd(), '');
-            break;
+        let rewritten = false;
+
+        // 检查是否是静态资源请求（main.js, style.css等）
+        if (req.url === '/main.js' || req.url === '/style.css') {
+          // 默认重写到home页面的资源
+          const homePage = pages['home'];
+          const pageDir = path.dirname(homePage.template);
+          const resourcePath = req.url.substring(1); // 移除开头的'/'
+          req.url = path.join(pageDir, resourcePath).replace(process.cwd(), '');
+          rewritten = true;
+        } else {
+          // 处理页面路由和带路径的静态资源
+          for (const pageName of pageNames) {
+            const page = pages[pageName];
+
+            // 处理页面路由本身
+            if (req.url === page.route) {
+              // 重写路由到实际的HTML文件
+              req.url = page.template.replace(process.cwd(), '');
+              rewritten = true;
+              break;
+            }
+
+            // 处理页面下的静态资源
+            const pageRouteWithSlash = page.route + '/';
+            if (req.url.startsWith(pageRouteWithSlash)) {
+              // 提取资源路径
+              const resourcePath = req.url.substring(pageRouteWithSlash.length);
+              // 重写路由到实际的资源文件
+              const pageDir = path.dirname(page.template);
+              req.url = path.join(pageDir, resourcePath).replace(process.cwd(), '');
+              rewritten = true;
+              break;
+            }
           }
         }
+
         next();
       });
     }
