@@ -1,0 +1,8 @@
+node_modules
+.env
+
+# cesium的glb模型文件
+public/SampleData/*
+
+# learn threejs source assets 文件
+public/assets/*
