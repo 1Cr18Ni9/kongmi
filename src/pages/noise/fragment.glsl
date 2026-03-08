@@ -6,8 +6,7 @@ uniform float uNoiseScale1;
 uniform float uNoiseScale2;
 uniform float uNoiseThreshold1;
 uniform float uNoiseThreshold2;
-uniform sampler2D uPicA;
-uniform sampler2D uPicB;
+
 
 float rect(vec2 pt, vec2 center, vec2 size) {
     vec2 h = size / 2.0;
@@ -117,8 +116,7 @@ void main() {
     float noiseDomain = uNoiseScale1 + uNoiseScale2;
     float k = remap(n1 + n2, 0.0, 2.0, 0.0, 1.0);
     float n = smoothstep(uNoiseThreshold1, uNoiseThreshold2, k);
-    // vec3 color = mix(c1, c2, n);
-    vec4 color = mix(texture2D(uPicA, st), texture2D(uPicB, st), n);
+    vec3 color = mix(c1, c2, n);
 
     gl_FragColor = vec4(color.rgb, 1.0);
 }

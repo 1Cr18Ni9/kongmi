@@ -37,9 +37,9 @@ class App {
 
     this.#scene = new THREE.Scene();
 
-    const loader = new THREE.TextureLoader();
-    const pic_a = loader.load('./a.jpg');
-    const pic_b = loader.load('./b.jpg');
+    // const loader = new THREE.TextureLoader();
+    // const pic_a = loader.load('./a.jpg');
+    // const pic_b = loader.load('./b.jpg');
     // texture.wrapS = THREE.RepeatWrapping;
     // texture.wrapT = THREE.RepeatWrapping;
     // texture.repeat.set(1, 1);
@@ -52,9 +52,9 @@ class App {
       uNoiseScale2: { value: 10.0 },
       uNoiseThreshold1: { value: 0.7 },
       uNoiseThreshold2: { value: 0.8 },
-      uColor: { value: new THREE.Color(0x23ffcc) },
-      uPicA: { value: pic_a },
-      uPicB: { value: pic_b }
+      uColor: { value: new THREE.Color(0x23ffcc) }
+      // uPicA: { value: pic_a },
+      // uPicB: { value: pic_b }
     };
 
     this.#mesh = new THREE.Mesh(
