@@ -6,3 +6,5 @@ public/SampleData/*
 
 # learn threejs source assets 文件
 public/assets/*
+
+dist/*
