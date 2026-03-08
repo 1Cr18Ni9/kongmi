@@ -10,3 +10,4 @@
 - [028 noise wood](https://codepen.io/ink-lever/pen/ExYMNNm)
 - [028 noise marbal](https://codepen.io/ink-lever/pen/gEoaez)
 - [029 A simple use of a texture image](https://codepen.io/ink-lever/pen/wvwZwMR)
+- [036 Fresnel shading](https://codepen.io/ink-lever/pen/LaYbpd)
