@@ -11,3 +11,7 @@
 - [028 noise marbal](https://codepen.io/ink-lever/pen/gEoaez)
 - [029 A simple use of a texture image](https://codepen.io/ink-lever/pen/wvwZwMR)
 - [036 Fresnel shading](https://codepen.io/ink-lever/pen/LaYbpd)
+
+[Animating Lines and Curves in Three.js with MeshLine](https://waelyasmina.net/articles/animating-lines-and-curves-in-three-js-with-meshline/)
+
+[Object Occlusion in Three.js](https://waelyasmina.net/articles/object-occlusion-in-three-js/)
