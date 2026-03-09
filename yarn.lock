@@ -213,6 +213,11 @@ source-map-js@^1.2.1:
   resolved "https://registry.npmmirror.com/source-map-js/-/source-map-js-1.2.1.tgz#1ce5650fddd87abc099eda37dcff024c2667ae46"
   integrity sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==
 
+three-custom-shader-material@^6.4.0:
+  version "6.4.0"
+  resolved "https://registry.npmmirror.com/three-custom-shader-material/-/three-custom-shader-material-6.4.0.tgz#86fd3079a3cadc47b92bee0eaab7bdd556ea98b7"
+  integrity sha512-dIbkwX1P4DcHMOZrywW+/TDp5qJhlyU6NP/2kmHw91UqC+TrK4JSBtAV3qGc6UnkqSOmR1i0O+Yz5EnTp2aQ1g==
+
 three-noise@^1.1.2:
   version "1.1.2"
   resolved "https://registry.npmmirror.com/three-noise/-/three-noise-1.1.2.tgz#9de51da09cda9f290bfc1aa770946cd004bf4705"
