@@ -15,3 +15,5 @@
 [Animating Lines and Curves in Three.js with MeshLine](https://waelyasmina.net/articles/animating-lines-and-curves-in-three-js-with-meshline/)
 
 [Object Occlusion in Three.js](https://waelyasmina.net/articles/object-occlusion-in-three-js/)
+
+[How to Create a Minimap for Interactive Three.js Apps and Games](https://waelyasmina.net/articles/how-to-create-a-minimap-for-interactive-threejs-apps-and-games/)
