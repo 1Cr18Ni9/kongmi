@@ -8,3 +8,5 @@ import {
   mergeAttributes,
   mergeVertices
 } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+
+import { BatchedMesh } from 'three/src/objects/BatchedMesh.js';
