@@ -32,7 +32,10 @@ export const pages = Object.fromEntries(
       template: resolve(PAGES_DIR, name, 'index.html'),
       filename: `${name}.html`,
       route: `/${name}`,
-      title: `${name}`
+      title: `${name
+        .split('-')
+        .map((s) => s[0].toUpperCase() + s.slice(1))
+        .join(' ')}`
     }
   ])
 );
