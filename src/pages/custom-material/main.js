@@ -27,13 +27,13 @@ class App {
       0.1,
       1000
     );
-    this.#camera.position.set(6, 8, 14);
+    this.#camera.position.set(3, 4, 7);
     this.#controls = new OrbitControls(this.#camera, this.#renderer.domElement);
     this.#controls.enableDamping = true;
     this.#controls.dampingFactor = 0.05;
     this.#clock = new THREE.Clock();
 
-    const planeGeo = new THREE.PlaneGeometry(2, 5, 64, 64);
+    const planeGeo = new THREE.PlaneGeometry(5, 5, 164, 164);
     const planeMat = new THREE.MeshStandardMaterial({ color: 0xffea00, side: THREE.DoubleSide });
     const plane = new THREE.Mesh(planeGeo, planeMat);
     plane.rotation.x = -Math.PI / 2;
@@ -47,6 +47,16 @@ class App {
     directionalLight.position.set(5, 10, 7);
     this.#scene.add(directionalLight);
 
+    const arrowHelper = new THREE.ArrowHelper(
+      new THREE.Vector3(0, 1, 0),
+      new THREE.Vector3(0, 0, 0),
+      1,
+      0xff0000,
+      0.5,
+      0.3
+    );
+    this.#scene.add(arrowHelper);
+
     planeMat.onBeforeCompile = (shader) => {
       shader.uniforms.u_time = { value: 0 };
       planeMat.userData = shader.uniforms;
@@ -58,8 +68,8 @@ class App {
       shader.vertexShader = shader.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
-   float wave = sin(position.x * 3.0 + u_time * 6.0) * 1.0;
-   transformed.y += wave;
+   float wave = sin(position.x * 6.0 + u_time * 6.0) * 0.1;
+   transformed.z += wave;
   `
       );
 
