@@ -34,7 +34,12 @@ class App {
     this.#clock = new THREE.Clock();
 
     const planeGeo = new THREE.PlaneGeometry(5, 5, 164, 164);
-    const planeMat = new THREE.MeshStandardMaterial({ color: 0xffea00, side: THREE.DoubleSide });
+    const planeMat = new THREE.MeshStandardMaterial({
+      color: 0xffea00,
+      side: THREE.DoubleSide,
+      roughness: 0.0,
+      metalness: 0.1
+    });
     const plane = new THREE.Mesh(planeGeo, planeMat);
     plane.rotation.x = -Math.PI / 2;
 
