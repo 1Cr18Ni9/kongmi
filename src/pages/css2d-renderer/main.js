@@ -39,10 +39,11 @@ class App {
     document.body.appendChild(renderer.domElement);
 
     const renderer2d = new CSS2DRenderer();
-    // `pointer-events: none;` 防止 dom 元素遮挡 3D 模型
+    // `pointer-events: none;` 防止 renderer2d 遮挡 3D 模型
+    // `overflow: hidden;` 防止 2d 元素渲染超出 renderer2d dom 元素边界出现滚动条
     // 在随后的 inputControl 设置为 `pointer-events: auto;` 以响应鼠标事件
     renderer2d.domElement.style.cssText =
-      'position: absolute; top: 0; left: 0;width: 100%;height: 100%;pointer-events: none;';
+      'position: absolute; top: 0; left: 0;pointer-events: none;overflow: hidden;';
     document.body.appendChild(renderer2d.domElement);
     this.renderer2d = renderer2d;
     this.#resize();
