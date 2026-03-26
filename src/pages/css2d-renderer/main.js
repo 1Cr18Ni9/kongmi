@@ -10,6 +10,7 @@ class App {
   controls = null;
   clock = null;
   animationId = null;
+  eventListeners = [];
 
   constructor() {
     window.addEventListener('resize', this.#resize.bind(this));
@@ -63,14 +64,27 @@ class App {
     const colorInput = document.createElement('input');
     colorInput.type = 'color';
     colorInput.value = '#4D10DA';
-    colorInput.addEventListener('input', (e) => {
+    const colorInputEvent = (e) => {
       mat.color.setStyle(e.target.value);
+    };
+    colorInput.addEventListener('input', colorInputEvent);
+    this.eventListeners.push({
+      element: colorInput,
+      event: 'input',
+      callback: colorInputEvent
     });
+
     const checkInput = document.createElement('input');
     checkInput.type = 'checkbox';
     checkInput.checked = false;
-    checkInput.addEventListener('change', (e) => {
+    const checkInputEvent = (e) => {
       mat.wireframe = e.target.checked;
+    };
+    checkInput.addEventListener('change', checkInputEvent);
+    this.eventListeners.push({
+      element: checkInput,
+      event: 'change',
+      callback: checkInputEvent
     });
     checkInput.style.cssText = 'margin-right: 5px;width: 18px;height: 18px;';
     inputControl.appendChild(checkInput);
@@ -111,6 +125,14 @@ class App {
       this.#render();
       this.#raf();
     });
+  }
+
+  destroy() {
+    this.eventListeners.forEach((listener) => {
+      listener.element.removeEventListener(listener.event, listener.callback);
+    });
+    this.eventListeners = [];
+    cancelAnimationFrame(this.animationId);
   }
 }
 
