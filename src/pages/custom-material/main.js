@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GUI } from 'lil-gui';
 
 class App {
   #renderer = null;
@@ -42,6 +43,11 @@ class App {
     });
     const plane = new THREE.Mesh(planeGeo, planeMat);
     plane.rotation.x = -Math.PI / 2;
+
+    const gui = new GUI();
+    document.body.appendChild(gui.domElement);
+    gui.add(planeMat, 'roughness').min(0).max(1).step(0.1);
+    gui.add(planeMat, 'metalness').min(0).max(1).step(0.1);
 
     // 添加环境光
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
