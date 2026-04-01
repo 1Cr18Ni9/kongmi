@@ -10,7 +10,6 @@ void main() {
 
   float strength = 0.15;
   float ripple = sin(dist * 20.0 - uTime * 2.0) * 0.02;
-
   vec2 distortedUv = uv + surface * exp(-dist * 5.0) * strength + ripple;
 
   float r = texture2D(uTexture, distortedUv + 0.003).r;
